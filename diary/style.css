@@ -1,0 +1,658 @@
+/* 1. Basic website settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Website background */
+
+body {
+
+    /* Moonlit sky */
+
+    #home {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    .night-sky {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* The moon */
+
+
+    .moon {
+
+        /* Stars */
+
+        .stars {
+            position: absolute;
+            inset: 0;
+
+            background-image:
+                radial-gradient(2px 2px at 10% 20%, white, transparent),
+                radial-gradient(2px 2px at 30% 70%, white, transparent),
+                radial-gradient(2px 2px at 50% 30%, white, transparent),
+                radial-gradient(2px 2px at 70% 60%, white, transparent),
+                radial-gradient(2px 2px at 85% 20%, white, transparent),
+                radial-gradient(2px 2px at 90% 80%, white, transparent);
+
+            background-size: 350px 250px;
+
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+
+        /* Star animation */
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.3;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        width: 115px;
+        height: 115px;
+        background: #E8E4D6;
+        border-radius: 50%;
+
+        position: absolute;
+        top: 12%;
+        right: 18%;
+
+        box-shadow: 0 0 30px rgba(232, 228, 214, 0.4),
+        0 0 80px rgba(232, 228, 214, 0.2);
+    }
+
+    background-color: #080D1B;
+    color: #C6C9DA;
+    font-family: Georgia,
+    serif;
+}
+
+/* 3. Navigation bar */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: #080D1B;
+}
+
+nav h2 {
+    color: #D5C5A2;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #C6C9DA;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+/* 4. Homepage hero section */
+
+#home {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+/* 5. Main heading */
+
+#home h1 {
+    font-size: 55px;
+    line-height: 1.3;
+    color: #E0DCCF;
+    margin: 25px 0;
+}
+
+/* 6. Small introduction */
+
+#home p {
+    color: #A8B0C5;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+/* 7. Button */
+
+#home button {
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: 1px solid #C6C9DA;
+    background: transparent;
+    color: #E0DCCF;
+    cursor: pointer;
+    border-radius: 30px;
+}
+
+#home button:hover {
+    background-color: #C6C9DA;
+    color: #080D1B;
+}
+
+/* Forest silhouette */
+
+#home::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+
+    background: #050A12;
+
+    clip-path: polygon(0 65%, 8% 30%, 15% 65%,
+            23% 20%, 30% 70%,
+            40% 35%, 48% 75%,
+            58% 25%, 66% 70%,
+            76% 30%, 85% 65%,
+            93% 25%, 100% 70%,
+            100% 100%, 0 100%);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Professional typography */
+
+body {
+    font-family: 'DM Sans', sans-serif;
+}
+
+#home h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 85px);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+#home p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+/* Navigation improvements */
+
+nav {
+    position: relative;
+    z-index: 5;
+    border-bottom: 1px solid rgba(198, 201, 218, 0.1);
+}
+
+nav a {
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #D5C5A2;
+}
+
+nav h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    nav a {
+        margin-left: 0;
+        font-size: 12px;
+    }
+
+    #home h1 {
+        font-size: 45px;
+    }
+
+    .moon {
+        width: 75px;
+        height: 75px;
+        right: 10%;
+    }
+
+}
+
+/* ABOUT SECTION */
+
+#about {
+    min-height: 80vh;
+    padding: 100px 12%;
+    background-color: #0B1223;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 750px;
+}
+
+.small-heading {
+    color: #D5C5A2;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+#about h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    color: #E0DCCF;
+    margin-bottom: 30px;
+}
+
+.about-text {
+    color: #A8B0C5;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.signature {
+    color: #D5C5A2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+/* DIARY SECTION */
+
+#diary {
+    min-height: 100vh;
+    padding: 100px 10%;
+    background-color: #080D1B;
+}
+
+.diary-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.diary-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    color: #E0DCCF;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.diary-heading>p:last-child {
+    color: #A8B0C5;
+}
+
+/* Diary layout */
+
+.diary-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Individual diary card */
+
+.diary-card {
+    background-color: #111C35;
+    border: 1px solid rgba(198, 201, 218, 0.15);
+    padding: 35px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.diary-card:hover {
+    transform: translateY(-6px);
+}
+
+.diary-date {
+    color: #D5C5A2;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.diary-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #E0DCCF;
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.diary-card p:not(.diary-date) {
+    color: #A8B0C5;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.diary-card span {
+    display: block;
+    margin-top: 25px;
+    color: #D5C5A2;
+    font-size: 12px;
+}
+
+/* Diary mobile layout */
+
+@media (max-width: 700px) {
+
+    .diary-container {
+        grid-template-columns: 1fr;
+    }
+
+    .diary-heading h2 {
+        font-size: 44px;
+    }
+
+    .diary-card {
+        padding: 25px;
+    }
+
+}
+
+/* MEMORIES SECTION */
+
+#memories {
+    min-height: 100vh;
+    padding: 100px 8%;
+    background-color: #0B1223;
+}
+
+.memories-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.memories-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    font-weight: 400;
+    color: #E0DCCF;
+    margin: 20px 0;
+}
+
+.memories-heading>p:last-child {
+    color: #A8B0C5;
+}
+
+/* Gallery layout */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Memory cards */
+
+.memory-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #111C35;
+}
+
+.memory-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.memory-card:hover img {
+    transform: scale(1.08);
+}
+
+.memory-caption {
+    padding: 20px;
+}
+
+.memory-caption h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #E0DCCF;
+    font-size: 27px;
+}
+
+.memory-caption p {
+    color: #A8B0C5;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+@media (max-width: 750px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .memory-card img {
+        height: 250px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-card img {
+        height: 300px;
+    }
+
+    .memories-heading h2 {
+        font-size: 40px;
+    }
+
+}
+
+.diary-form {
+    max-width: 650px;
+    margin: 60px auto 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.diary-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #E0DCCF;
+}
+
+.diary-form input,
+.diary-form textarea {
+    padding: 15px;
+    background: #111C35;
+    border: 1px solid #34415F;
+    border-radius: 6px;
+    color: #E0DCCF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+.diary-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.diary-form button {
+    padding: 13px;
+    background: #C6C9DA;
+    color: #080D1B;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.diary-form button:hover {
+    background: #E0DCCF;
+}
+
+#new-entries {
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+.diary-card small {
+    display: block;
+    color: #8D98B5;
+    font-size: 12px;
+    margin: 10px 0;
+    letter-spacing: 1px;
+}
+
+.delete-entry {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: transparent;
+    color: #C6A6B0;
+    border: 1px solid #72515E;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-entry:hover {
+    background: #72515E;
+    color: white;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 1px solid #9CA6C2;
+    color: #E0DCCF;
+    padding: 9px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+body.light-theme {
+    background: #E8E5F0;
+    color: #25263B;
+}
+
+body.light-theme nav {
+    background: #DCD8EA;
+}
+
+body.light-theme #about,
+body.light-theme #diary,
+body.light-theme #memories {
+    background: #E8E5F0;
+}
+
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme p {
+    color: #33334B;
+}
+
+body.light-theme .diary-card,
+body.light-theme .memory-card {
+    background: #DCD8EA;
+}
+
+#search-memory {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 15px;
+    background: #111C35;
+    border: 1px solid #34415F;
+    border-radius: 6px;
+    color: #E0DCCF;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 55px 20px;
+    background: #050914;
+    color: #A8B0C5;
+}
+
+.site-footer h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: #E0DCCF;
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    font-size: 13px;
+    margin: 8px;
+}
+
+@media (max-width: 600px) {
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #home {
+        padding: 40px 20px;
+    }
+
+    #about,
+    #diary,
+    #memories {
+        padding: 70px 6%;
+    }
+
+    .diary-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .memories-heading h2 {
+        font-size: 40px;
+    }
+
+}
